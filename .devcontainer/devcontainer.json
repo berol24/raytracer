@@ -1,0 +1,20 @@
+{
+  "name": "Raytracer",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools"
+      ],
+      "settings": {
+        "cmake.useCMakePresets": "always",
+        "C_Cpp.default.compileCommands": "${workspaceFolder}/build/debug/compile_commands.json"
+      }
+    }
+  },
+  "postCreateCommand": "cmake --preset debug && cmake --build --preset debug --parallel 2 && ctest --preset debug"
+}
