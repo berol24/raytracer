@@ -16,6 +16,7 @@ For the moment, a spike computes the colour of one pixel. The classes are in the
 ├── include/raytracer/      # Leftover greeting header from the bootstrap
 ├── src/
 │   ├── main.cpp            # One pixel: the sphere's colour, or black
+│   ├── image/              # Image: one colour per pixel
 │   ├── colour/             # Colour
 │   ├── geometry/           # Ray, Sphere
 │   ├── render/             # Camera
@@ -24,6 +25,7 @@ For the moment, a spike computes the colour of one pixel. The classes are in the
 │   ├── test_main.cpp       # Catch2 smoke tests
 │   ├── test_helpers.h      # Shared vector and colour comparisons
 │   ├── math/               # Vector tests
+│   ├── image/              # Image tests
 │   ├── colour/
 │   ├── geometry/           # Ray and Sphere tests
 │   └── render/             # Camera and trace tests
