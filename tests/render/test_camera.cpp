@@ -1,5 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 
+#include "material/material.h"
 #include "render/camera.h"
 #include "test_helpers.h"
 
@@ -45,7 +46,7 @@ TEST_CASE("the bottom left pixel has direction (-2, -1, 1)", "[camera]") {
 
 TEST_CASE("render draws a red plus on black", "[camera]") {
     Camera camera(Vector(0, 0, -1), Vector(0, 0, 0), 5);
-    Sphere sphere(Vector(0, 0, 6), 5, Colour(1, 0, 0));
+    Sphere sphere(Vector(0, 0, 6), 5, Material(Colour(1, 0, 0)));
     Image image = camera.render(sphere, 5, 3);
 
     REQUIRE(image.width() == 5);
