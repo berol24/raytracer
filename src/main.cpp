@@ -1,9 +1,9 @@
 #include <iostream>
 
-#include "camera.h"
-#include "colour.h"
-#include "ray.h"
-#include "sphere.h"
+#include "colour/colour.h"
+#include "geometry/ray.h"
+#include "geometry/sphere.h"
+#include "render/camera.h"
 
 int main() {
     Camera camera(Vector(0, 0, -1), Vector(0, 0, 0));

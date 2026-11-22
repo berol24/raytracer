@@ -4,7 +4,7 @@ A maintainable C++ ray tracer for a film studio, built incrementally with TDD.
 
 Licence: [MIT](LICENSE) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
 
-For the moment, a spike computes the colour of one pixel. Colour, Ray, Sphere and Camera sit directly in `src/`, and they have no tests yet.
+For the moment, a spike computes the colour of one pixel. The classes are in their folders, and they have no tests yet.
 
 ---
 
@@ -17,10 +17,9 @@ For the moment, a spike computes the colour of one pixel. Colour, Ray, Sphere an
 ├── src/
 │   ├── hello.cpp           # Greeting used to prove the build
 │   ├── main.cpp            # One pixel: the sphere's colour, or black
-│   ├── colour.h            # Spike: r, g, b
-│   ├── ray.h               # Spike: origin and direction
-│   ├── sphere.h            # Spike: is the ray a hit?
-│   ├── camera.h            # Spike: the ray through the screen centre
+│   ├── colour/             # Colour
+│   ├── geometry/           # Ray, Sphere
+│   ├── render/             # Camera
 │   └── math/               # Vector
 ├── tests/
 │   ├── test_main.cpp       # Catch2 smoke tests
