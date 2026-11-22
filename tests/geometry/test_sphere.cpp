@@ -31,3 +31,10 @@ TEST_CASE("Sphere at (6, 0, 9) is missed", "[sphere]") {
 
     REQUIRE_FALSE(sphere.isHitBy(ray));
 }
+
+TEST_CASE("A sphere behind the eye is not hit", "[sphere]") {
+    Ray ray(Vector(0, 0, -1), Vector(0, 0, 1));
+    Sphere sphere(Vector(0, 0, -11), 5, Colour(1, 0, 0));
+
+    REQUIRE_FALSE(sphere.isHitBy(ray));
+}
