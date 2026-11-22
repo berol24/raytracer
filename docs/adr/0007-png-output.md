@@ -15,7 +15,7 @@ We compared four options:
 
 We save images with LodePNG, from https://github.com/lvandeve/lodepng. CMake downloads it with `FetchContent`, like Catch2, pinned to commit `7b2893e35891c0c85bee5595caafaf3c2044b409`, because LodePNG publishes no releases.
 
-Only `src/output/` uses it, behind our interface `ImageSaver`. Changing library or format means writing one new class.
+Only `src/output/png_saver.cpp` includes `lodepng.h` in the program. It sits behind our interface `ImageSaver`. The PNG test includes the header too, so it can read the file back. Changing library or format means writing one new class.
 
 ## Status
 

@@ -53,6 +53,7 @@ add_library(raytracer
   src/image/image.cpp
   src/render/camera.cpp
   src/render/trace.cpp
+  src/output/png_saver.cpp
 )
 target_include_directories(raytracer PUBLIC include src)
 target_link_libraries(raytracer PRIVATE lodepng)
@@ -67,7 +68,7 @@ if(BUILD_TESTING)
   # CONFIGURE_DEPENDS picks up a new tests/**/*.cpp on the next build.
   file(GLOB_RECURSE raytracer_test_sources CONFIGURE_DEPENDS tests/*.cpp)
   add_executable(raytracer_tests ${raytracer_test_sources})
-  target_link_libraries(raytracer_tests PRIVATE raytracer Catch2::Catch2WithMain)
+  target_link_libraries(raytracer_tests PRIVATE raytracer Catch2::Catch2WithMain lodepng)
   target_include_directories(raytracer_tests PRIVATE tests)
   raytracer_warnings(raytracer_tests)
 

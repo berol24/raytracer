@@ -20,6 +20,7 @@ For the moment, a spike computes the colour of one pixel. The classes are in the
 │   ├── colour/             # Colour
 │   ├── geometry/           # Ray, Sphere
 │   ├── render/             # Camera
+│   ├── output/             # ImageSaver, PngSaver
 │   └── math/               # Vector
 ├── tests/
 │   ├── test_main.cpp       # Catch2 smoke tests
@@ -28,7 +29,8 @@ For the moment, a spike computes the colour of one pixel. The classes are in the
 │   ├── image/              # Image tests
 │   ├── colour/
 │   ├── geometry/           # Ray and Sphere tests
-│   └── render/             # Camera and trace tests
+│   ├── render/             # Camera and trace tests
+│   └── output/             # PngSaver tests
 ├── CMakeLists.txt
 ├── CMakePresets.json
 └── Makefile
