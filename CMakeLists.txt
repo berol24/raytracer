@@ -36,6 +36,7 @@ add_library(raytracer
   src/geometry/ray.cpp
   src/geometry/sphere.cpp
   src/render/camera.cpp
+  src/render/trace.cpp
 )
 target_include_directories(raytracer PUBLIC include src)
 raytracer_warnings(raytracer)
