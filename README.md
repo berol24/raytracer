@@ -2,7 +2,7 @@
 
 A maintainable C++ ray tracer for a film studio, built incrementally with TDD.
 
-This commit only bootstraps the C++ project. It compiles, runs and tests. The ray tracer itself is not here yet.
+For the moment, this repository bootstraps the C++ project. It compiles, runs and tests. The ray tracer itself is not here yet.
 
 ---
 
@@ -18,7 +18,8 @@ This commit only bootstraps the C++ project. It compiles, runs and tests. The ra
 ├── tests/
 │   └── test_main.cpp       # Catch2 smoke tests
 ├── CMakeLists.txt
-└── CMakePresets.json
+├── CMakePresets.json
+└── Makefile
 ```
 
 ---
@@ -48,6 +49,7 @@ Prerequisites:
 | CMake | 3.25 |
 | C++ compiler | GCC 12 / Clang 15 / MSVC 19.34 (C++20) |
 | Ninja | any recent |
+| GNU Make | any recent |
 | Git | any recent |
 
 Then run the commands below from the project root.
@@ -56,31 +58,46 @@ Then run the commands below from the project root.
 
 ## Common commands
 
-Run these from the repository root. The `debug` preset is the one to use day to day.
-
 | Command | What it does |
 |---------|-------------|
-| `cmake --preset debug` | Configure (first time, and after `CMakeLists.txt` changes) |
-| `cmake --build --preset debug` | Compile |
-| `ctest --preset debug` | Run the tests |
+| `make build` | Configure + compile everything |
+| `make run` | Build then launch the program |
+| `make test` | Build then run the test suite |
+| `make clean` | Delete the `build/` directory |
+
+`run` and `test` both depend on `build`, so they recompile automatically if sources have changed.
+
+---
+
+## Building
 
 ```bash
-cmake --preset debug
-cmake --build --preset debug
-./build/debug/raytracer
-ctest --preset debug
+make build
 ```
 
-On Windows, outside the container, the program is `build\debug\raytracer.exe`.
+<details>
+<summary>Raw CMake (if you prefer)</summary>
+
+```bash
+# Configure (only needed once, or after changing CMakeLists.txt)
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+
+# Build everything (main binary + test binary)
+cmake --build build
+```
+
+</details>
 
 The `build/` directory is generated. Do not commit it.
+
+On Windows, outside the container, `make` is not available by default. Use the commands above, then run `build\raytracer.exe`.
 
 ---
 
 ## Running the Hello World demo
 
 ```bash
-./build/debug/raytracer
+make run
 ```
 
 You should see:
@@ -89,19 +106,27 @@ You should see:
 Hello, Raytracer!
 ```
 
+The binary is `./build/raytracer`. On Windows, outside the container, it is `build\raytracer.exe`.
+
 ---
 
 ## Running the tests
 
 ```bash
-ctest --preset debug
+make test
 ```
 
-You should see 2 tests pass. For Catch2's own reporter:
+You should see 2 tests pass.
+
+<details>
+<summary>More verbose output</summary>
 
 ```bash
-./build/debug/raytracer_tests --reporter compact
+# Run the test binary directly for Catch2's reporter
+./build/raytracer_tests --reporter compact
 ```
+
+</details>
 
 ---
 
