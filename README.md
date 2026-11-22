@@ -19,7 +19,7 @@ For the moment, `make run` writes `image.png`: a red ball on black, 400 by 300, 
 │   ├── image/              # Image: one colour per pixel
 │   ├── colour/             # Colour
 │   ├── material/           # Material: Lambert's law
-│   ├── geometry/           # Ray, Hit, Shape, Sphere
+│   ├── geometry/           # Ray, Hit, Shape, Sphere, Plane
 │   ├── render/             # Camera
 │   ├── output/             # ImageSaver, PngSaver
 │   └── math/               # Vector
