@@ -3,7 +3,7 @@
 #include "vector.h"
 
 TEST_CASE("Vector add", "[vector]") {
-    Vector sum = Vector(3, 4, 0).add(Vector(4, -3, 0));
+    Vector sum = Vector(3, 4, 0) + Vector(4, -3, 0);
 
     REQUIRE(sum.x() == 7);
     REQUIRE(sum.y() == 1);
@@ -11,7 +11,7 @@ TEST_CASE("Vector add", "[vector]") {
 }
 
 TEST_CASE("Vector add uses z", "[vector]") {
-    Vector sum = Vector(3, 4, 1).add(Vector(4, -3, 2));
+    Vector sum = Vector(3, 4, 1) + Vector(4, -3, 2);
 
     REQUIRE(sum.x() == 7);
     REQUIRE(sum.y() == 1);
