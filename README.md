@@ -17,7 +17,7 @@ For the moment, this repository bootstraps the C++ project. It compiles, runs an
 ├── src/
 │   ├── hello.cpp           # Greeting used to prove the build
 │   ├── main.cpp            # Program entry point
-│   ├── vector.h            # Vector: x, y, z, +, - and scale
+│   ├── vector.h            # Vector: +, -, scale, dot and length
 │   └── vector.cpp
 ├── tests/
 │   ├── test_main.cpp       # Catch2 smoke tests
