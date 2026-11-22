@@ -24,6 +24,10 @@ double Vector::length() const {
     return std::sqrt(_x * _x + _y * _y + _z * _z);
 }
 
+Vector Vector::normalised() const {
+    return (1.0 / length()) * (*this);
+}
+
 Vector operator*(double factor, const Vector& vector) {
     return Vector(factor * vector.x(), factor * vector.y(), factor * vector.z());
 }
