@@ -43,3 +43,9 @@ TEST_CASE("a scene with only a missed sphere hits nothing", "[scene]") {
 
     REQUIRE_FALSE(scene.nearestHit(ray).has_value());
 }
+
+TEST_CASE("a scene normalises toLight", "[scene]") {
+    Scene scene(Vector(0, 3, -4));
+
+    requireVectorsEqual(scene.toLight(), Vector(0, 0.6, -0.8));
+}
