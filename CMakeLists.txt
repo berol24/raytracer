@@ -30,7 +30,6 @@ function(raytracer_warnings target)
 endfunction()
 
 add_library(raytracer
-  src/hello.cpp
   src/math/vector.cpp
   src/colour/colour.cpp
   src/geometry/ray.cpp

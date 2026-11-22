@@ -4,7 +4,7 @@ A maintainable C++ ray tracer for a film studio, built incrementally with TDD.
 
 Licence: [MIT](LICENSE) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
 
-For the moment, a spike computes the colour of one pixel. The classes are in their folders, and they have no tests yet.
+For the moment, a spike computes the colour of one pixel. The classes are in their folders, and each one has tests.
 
 ---
 
@@ -13,9 +13,8 @@ For the moment, a spike computes the colour of one pixel. The classes are in the
 ```
 .
 ├── .devcontainer/          # Dev container config (VS Code / Cursor / Zed)
-├── include/raytracer/      # Public greeting header
+├── include/raytracer/      # Leftover greeting header from the bootstrap
 ├── src/
-│   ├── hello.cpp           # Greeting used to prove the build
 │   ├── main.cpp            # One pixel: the sphere's colour, or black
 │   ├── colour/             # Colour
 │   ├── geometry/           # Ray, Sphere
@@ -23,7 +22,7 @@ For the moment, a spike computes the colour of one pixel. The classes are in the
 │   └── math/               # Vector
 ├── tests/
 │   ├── test_main.cpp       # Catch2 smoke tests
-│   ├── test_helpers.h      # Shared vector comparison
+│   ├── test_helpers.h      # Shared vector and colour comparisons
 │   ├── math/               # Vector tests
 │   ├── colour/
 │   ├── geometry/           # Ray and Sphere tests

@@ -2,13 +2,12 @@
 
 #include "geometry/ray.h"
 #include "geometry/sphere.h"
+#include "test_helpers.h"
 
 TEST_CASE("Sphere gives back the colour it was given", "[sphere]") {
     Sphere sphere(Vector(0, 0, 9), 5, Colour(1, 0, 0));
 
-    REQUIRE(sphere.colour().r() == 1);
-    REQUIRE(sphere.colour().g() == 0);
-    REQUIRE(sphere.colour().b() == 0);
+    requireColoursEqual(sphere.colour(), Colour(1, 0, 0));
 }
 
 TEST_CASE("Sphere at (0, 0, 9) is hit", "[sphere]") {
