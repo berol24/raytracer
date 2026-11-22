@@ -2,6 +2,8 @@
 
 A maintainable C++ ray tracer for a film studio, built incrementally with TDD.
 
+Licence: [MIT](LICENSE) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
+
 For the moment, this repository bootstraps the C++ project. It compiles, runs and tests. The ray tracer itself is not here yet.
 
 ---

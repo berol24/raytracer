@@ -15,7 +15,7 @@ A `Makefile` at the repository root is the command layer inside the dev containe
 - `make test` builds, then runs CTest from `build/` with output on failure.
 - `make clean` deletes the `build/` directory.
 
-`AGENTS.md` and the README name these as the commands to use.
+`AGENTS.md` and `CONTRIBUTING.md` name these as the commands to use.
 
 ## Status
 
