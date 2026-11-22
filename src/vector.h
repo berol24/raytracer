@@ -21,4 +21,4 @@ public:
     Vector normalised() const;
 };
 
-Vector operator*(double factor, const Vector& vector);
+Vector operator*(double t, const Vector& vector);
