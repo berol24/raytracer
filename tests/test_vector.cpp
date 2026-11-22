@@ -17,3 +17,15 @@ TEST_CASE("Vector add uses z", "[vector]") {
     REQUIRE(sum.y() == 1);
     REQUIRE(sum.z() == 3);
 }
+
+TEST_CASE("Vector subtract", "[vector]") {
+    Vector onThePlane = Vector(4, 5, 0) - Vector(1, 1, 0);
+    REQUIRE(onThePlane.x() == 3);
+    REQUIRE(onThePlane.y() == 4);
+    REQUIRE(onThePlane.z() == 0);
+
+    Vector withZ = Vector(4, 5, 6) - Vector(1, 1, 2);
+    REQUIRE(withZ.x() == 3);
+    REQUIRE(withZ.y() == 4);
+    REQUIRE(withZ.z() == 4);
+}
