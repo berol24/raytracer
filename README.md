@@ -4,7 +4,7 @@ A maintainable C++ ray tracer for a film studio, built incrementally with TDD.
 
 Licence: [MIT](LICENSE) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
 
-For the moment, a spike computes the colour of one pixel. The classes are in their folders, and each one has tests.
+For the moment, `make run` writes `image.png`: a red disc on black, 400 by 300. The classes are in their folders, and each one has tests.
 
 ---
 
@@ -15,7 +15,7 @@ For the moment, a spike computes the colour of one pixel. The classes are in the
 ├── .devcontainer/          # Dev container config (VS Code / Cursor / Zed)
 ├── include/raytracer/      # Leftover greeting header from the bootstrap
 ├── src/
-│   ├── main.cpp            # One pixel: the sphere's colour, or black
+│   ├── main.cpp            # Writes image.png: a red disc, 400 by 300
 │   ├── image/              # Image: one colour per pixel
 │   ├── colour/             # Colour
 │   ├── geometry/           # Ray, Sphere
@@ -108,7 +108,7 @@ On Windows, outside the container, `make` is not available by default. Use the c
 
 ---
 
-## Running the one-pixel spike
+## Running the program
 
 ```bash
 make run
@@ -117,8 +117,10 @@ make run
 You should see:
 
 ```text
-(1, 0, 0)
+image.png
 ```
+
+Open that file: a red disc on black, 400 wide and 300 high. It is an output, so `.gitignore` leaves it out of the repository.
 
 The binary is `./build/raytracer`. On Windows, outside the container, it is `build\raytracer.exe`.
 

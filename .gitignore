@@ -1,4 +1,6 @@
 build/
+image.png
+
 CMakeUserPresets.json
 compile_commands.json
 
