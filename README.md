@@ -23,7 +23,11 @@ For the moment, a spike computes the colour of one pixel. The classes are in the
 │   └── math/               # Vector
 ├── tests/
 │   ├── test_main.cpp       # Catch2 smoke tests
-│   └── math/               # Vector tests
+│   ├── test_helpers.h      # Shared vector comparison
+│   ├── math/               # Vector tests
+│   ├── colour/
+│   ├── geometry/           # Ray tests
+│   └── render/             # Camera tests
 ├── CMakeLists.txt
 ├── CMakePresets.json
 └── Makefile
