@@ -26,4 +26,4 @@ Proposed
 - The daily commands are `make build`, `make run`, `make test` and `make clean`.
 - GNU Make is not part of a default Windows install. The dev container image installs it. On Windows outside the container, the CMake commands in the README are the fallback.
 - The recipes use Unix shell syntax (`rm -rf`, `./build/raytracer`), so the Makefile is the shortcut for the container, Linux and macOS.
-- `make clean` removes `build/`, including the Catch2 sources that `FetchContent` placed there. The next build needs network access again.
+- `make clean` removes `build/`, including the Catch2 and LodePNG sources that `FetchContent` placed there. The next build needs network access again.

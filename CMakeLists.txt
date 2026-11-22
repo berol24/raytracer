@@ -21,6 +21,22 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(Catch2)
 
+# LodePNG publishes no git tags. This commit is version 20261102.
+FetchContent_Declare(
+  lodepng
+  GIT_REPOSITORY https://github.com/lvandeve/lodepng.git
+  GIT_TAG 7b2893e35891c0c85bee5595caafaf3c2044b409
+)
+FetchContent_MakeAvailable(lodepng)
+
+add_library(lodepng STATIC ${lodepng_SOURCE_DIR}/lodepng.cpp)
+target_include_directories(lodepng PUBLIC ${lodepng_SOURCE_DIR})
+if(MSVC)
+  target_compile_options(lodepng PRIVATE /w)
+else()
+  target_compile_options(lodepng PRIVATE -w)
+endif()
+
 function(raytracer_warnings target)
   if(MSVC)
     target_compile_options(${target} PRIVATE /W4 /permissive-)
@@ -39,6 +55,7 @@ add_library(raytracer
   src/render/trace.cpp
 )
 target_include_directories(raytracer PUBLIC include src)
+target_link_libraries(raytracer PRIVATE lodepng)
 raytracer_warnings(raytracer)
 
 add_executable(raytracer_main src/main.cpp)
