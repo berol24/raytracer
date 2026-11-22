@@ -1,4 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
+#include <string>
+#include <vector>
 
 #include "material/material.h"
 #include "render/camera.h"
@@ -44,23 +46,29 @@ TEST_CASE("the bottom left pixel has direction (-2, -1, 1)", "[camera]") {
     requireVectorsEqual(ray.direction(), Vector(-2, -1, 1));
 }
 
-TEST_CASE("render draws a red plus on black", "[camera]") {
+TEST_CASE("render shades a red plus on black", "[camera]") {
     Camera camera(Vector(0, 0, -1), Vector(0, 0, 0), 5);
     Sphere sphere(Vector(0, 0, 6), 5, Material(Colour(1, 0, 0)));
-    Image image = camera.render(sphere, 5, 3);
+    Image image = camera.render(sphere, Vector(0, 0, -1), 5, 3);
 
     REQUIRE(image.width() == 5);
     REQUIRE(image.height() == 3);
 
+    std::vector<std::string> expected = {
+        "..#..",
+        ".#O#.",
+        "..#..",
+    };
+
     for (int row = 0; row < 3; ++row) {
         for (int column = 0; column < 5; ++column) {
-            bool onThePlus = (column == 2 && row == 0)
-                || (column == 1 && row == 1)
-                || (column == 2 && row == 1)
-                || (column == 3 && row == 1)
-                || (column == 2 && row == 2);
-            Colour expected = onThePlus ? Colour(1, 0, 0) : Colour(0, 0, 0);
-            requireColoursEqual(image.pixel(column, row), expected);
+            Colour colour(0, 0, 0);
+            if (expected[row][column] == 'O') {
+                colour = Colour(1, 0, 0);
+            } else if (expected[row][column] == '#') {
+                colour = Colour(0.8, 0, 0);
+            }
+            requireColoursEqual(image.pixel(column, row), colour);
         }
     }
 }
