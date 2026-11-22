@@ -1,9 +1,12 @@
 #include <catch2/catch_test_macros.hpp>
+#include <memory>
 #include <string>
 #include <vector>
 
+#include "geometry/sphere.h"
 #include "material/material.h"
 #include "render/camera.h"
+#include "scene/scene.h"
 #include "test_helpers.h"
 
 TEST_CASE("Camera ray through the screen centre", "[camera]") {
@@ -48,8 +51,9 @@ TEST_CASE("the bottom left pixel has direction (-2, -1, 1)", "[camera]") {
 
 TEST_CASE("render shades a red plus on black", "[camera]") {
     Camera camera(Vector(0, 0, -1), Vector(0, 0, 0), 5);
-    Sphere sphere(Vector(0, 0, 6), 5, Material(Colour(1, 0, 0)));
-    Image image = camera.render(sphere, Vector(0, 0, -1), 5, 3);
+    Scene scene(Vector(0, 0, -1));
+    scene.add(std::make_unique<Sphere>(Vector(0, 0, 6), 5, Material(Colour(1, 0, 0))));
+    Image image = camera.render(scene, 5, 3);
 
     REQUIRE(image.width() == 5);
     REQUIRE(image.height() == 3);

@@ -4,7 +4,7 @@ A maintainable C++ ray tracer for a film studio, built incrementally with TDD.
 
 Licence: [MIT](LICENSE) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
 
-For the moment, `make run` writes `image.png`: a red ball on black, 400 by 300, bright at the top left and dark at the bottom right. The classes are in their folders, and each one has tests.
+For the moment, `make run` writes `image.png`: a shaded red ball on a grey floor, 400 by 300. The floor stops at the horizon, half way up the picture. The classes are in their folders, and each one has tests.
 
 ---
 
@@ -15,7 +15,7 @@ For the moment, `make run` writes `image.png`: a red ball on black, 400 by 300, 
 ├── .devcontainer/          # Dev container config (VS Code / Cursor / Zed)
 ├── include/raytracer/      # Leftover greeting header from the bootstrap
 ├── src/
-│   ├── main.cpp            # Writes image.png: a shaded red ball, 400 by 300
+│   ├── main.cpp            # Writes image.png: a shaded ball on a grey floor
 │   ├── image/              # Image: one colour per pixel
 │   ├── colour/             # Colour
 │   ├── material/           # Material: Lambert's law
@@ -124,7 +124,7 @@ You should see:
 image.png
 ```
 
-Open that file: a red ball on black, 400 wide and 300 high, bright at the top left and dark at the bottom right. It is an output, so `.gitignore` leaves it out of the repository.
+Open that file: a shaded red ball on a grey floor, 400 wide and 300 high. The floor stops at the horizon, half way up. It is an output, so `.gitignore` leaves it out of the repository.
 
 The binary is `./build/raytracer`. On Windows, outside the container, it is `build\raytracer.exe`.
 
