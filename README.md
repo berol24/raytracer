@@ -18,6 +18,7 @@ For the moment, `make run` writes `image.png`: a red disc on black, 400 by 300. 
 │   ├── main.cpp            # Writes image.png: a red disc, 400 by 300
 │   ├── image/              # Image: one colour per pixel
 │   ├── colour/             # Colour
+│   ├── material/           # Material: Lambert's law
 │   ├── geometry/           # Ray, Sphere
 │   ├── render/             # Camera
 │   ├── output/             # ImageSaver, PngSaver
@@ -28,6 +29,7 @@ For the moment, `make run` writes `image.png`: a red disc on black, 400 by 300. 
 │   ├── math/               # Vector tests
 │   ├── image/              # Image tests
 │   ├── colour/
+│   ├── material/           # Material tests
 │   ├── geometry/           # Ray and Sphere tests
 │   ├── render/             # Camera and trace tests
 │   └── output/             # PngSaver tests

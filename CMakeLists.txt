@@ -48,6 +48,7 @@ endfunction()
 add_library(raytracer
   src/math/vector.cpp
   src/colour/colour.cpp
+  src/material/material.cpp
   src/geometry/ray.cpp
   src/geometry/sphere.cpp
   src/image/image.cpp
