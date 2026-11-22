@@ -29,3 +29,11 @@ TEST_CASE("Vector subtract", "[vector]") {
     REQUIRE(withZ.y() == 4);
     REQUIRE(withZ.z() == 4);
 }
+
+TEST_CASE("Scale with the number on the left", "[vector]") {
+    Vector scaled = 2.0 * Vector(3, -4, 1);
+
+    REQUIRE(scaled.x() == 6);
+    REQUIRE(scaled.y() == -8);
+    REQUIRE(scaled.z() == 2);
+}

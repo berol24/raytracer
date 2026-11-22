@@ -16,3 +16,5 @@ public:
     Vector operator+(const Vector& other) const;
     Vector operator-(const Vector& other) const;
 };
+
+Vector operator*(double factor, const Vector& vector);
