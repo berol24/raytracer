@@ -4,7 +4,7 @@ A maintainable C++ ray tracer for a film studio, built incrementally with TDD.
 
 Licence: [MIT](LICENSE) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
 
-For the moment, this repository bootstraps the C++ project. It compiles, runs and tests. The ray tracer itself is not here yet.
+For the moment, a spike computes the colour of one pixel. Colour, Ray, Sphere and Camera sit directly in `src/`, and they have no tests yet.
 
 ---
 
@@ -16,7 +16,11 @@ For the moment, this repository bootstraps the C++ project. It compiles, runs an
 ├── include/raytracer/      # Public greeting header
 ├── src/
 │   ├── hello.cpp           # Greeting used to prove the build
-│   ├── main.cpp            # Program entry point
+│   ├── main.cpp            # One pixel: the sphere's colour, or black
+│   ├── colour.h            # Spike: r, g, b
+│   ├── ray.h               # Spike: origin and direction
+│   ├── sphere.h            # Spike: is the ray a hit?
+│   ├── camera.h            # Spike: the ray through the screen centre
 │   └── math/               # Vector
 ├── tests/
 │   ├── test_main.cpp       # Catch2 smoke tests
@@ -98,7 +102,7 @@ On Windows, outside the container, `make` is not available by default. Use the c
 
 ---
 
-## Running the Hello World demo
+## Running the one-pixel spike
 
 ```bash
 make run
@@ -107,7 +111,7 @@ make run
 You should see:
 
 ```text
-Hello, Raytracer!
+(1, 0, 0)
 ```
 
 The binary is `./build/raytracer`. On Windows, outside the container, it is `build\raytracer.exe`.

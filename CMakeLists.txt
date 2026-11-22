@@ -32,6 +32,10 @@ endfunction()
 add_library(raytracer
   src/hello.cpp
   src/math/vector.cpp
+  src/colour.cpp
+  src/ray.cpp
+  src/sphere.cpp
+  src/camera.cpp
 )
 target_include_directories(raytracer PUBLIC include src)
 raytracer_warnings(raytracer)
