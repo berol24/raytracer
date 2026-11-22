@@ -16,9 +16,12 @@ For the moment, this repository bootstraps the C++ project. It compiles, runs an
 ├── include/raytracer/      # Public greeting header
 ├── src/
 │   ├── hello.cpp           # Greeting used to prove the build
-│   └── main.cpp            # Program entry point
+│   ├── main.cpp            # Program entry point
+│   ├── vector.h            # Vector: x, y, z and add
+│   └── vector.cpp
 ├── tests/
-│   └── test_main.cpp       # Catch2 smoke tests
+│   ├── test_main.cpp       # Catch2 smoke tests
+│   └── test_vector.cpp     # Vector add
 ├── CMakeLists.txt
 ├── CMakePresets.json
 └── Makefile
