@@ -20,6 +20,7 @@ For the moment, `make run` writes `image.png`: a red ball on black, 400 by 300, 
 │   ├── colour/             # Colour
 │   ├── material/           # Material: Lambert's law
 │   ├── geometry/           # Ray, Hit, Shape, Sphere, Plane
+│   ├── scene/              # Scene: the nearest hit, and the sun
 │   ├── render/             # Camera
 │   ├── output/             # ImageSaver, PngSaver
 │   └── math/               # Vector
@@ -31,6 +32,7 @@ For the moment, `make run` writes `image.png`: a red ball on black, 400 by 300, 
 │   ├── colour/
 │   ├── material/           # Material tests
 │   ├── geometry/           # Ray and Sphere tests
+│   ├── scene/              # Scene tests
 │   ├── render/             # Camera and trace tests
 │   └── output/             # PngSaver tests
 ├── CMakeLists.txt
