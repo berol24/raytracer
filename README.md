@@ -26,7 +26,7 @@ For the moment, a spike computes the colour of one pixel. The classes are in the
 │   ├── test_helpers.h      # Shared vector comparison
 │   ├── math/               # Vector tests
 │   ├── colour/
-│   ├── geometry/           # Ray tests
+│   ├── geometry/           # Ray and Sphere tests
 │   └── render/             # Camera tests
 ├── CMakeLists.txt
 ├── CMakePresets.json
