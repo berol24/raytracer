@@ -28,6 +28,12 @@ TEST_CASE("O + t * D gives the point on the ray at t", "[vector]") {
     requireVectorsEqual(O + t * D, Vector(6, 0, 0));
 }
 
+TEST_CASE("Vector cross product", "[vector]") {
+    requireVectorsEqual(Vector(1, 0, 0).cross(Vector(0, 1, 0)), Vector(0, 0, 1));
+    requireVectorsEqual(Vector(3, -4, 0).cross(Vector(4, 3, 0)), Vector(0, 0, 25));
+    requireVectorsEqual(Vector(1, 2, 3).cross(Vector(4, 5, 6)), Vector(-3, 6, -3));
+}
+
 TEST_CASE("Vector dot product", "[vector]") {
     REQUIRE(Vector(3, 4, 0).dot(Vector(4, 3, 0)) == 24);
     REQUIRE(Vector(3, 4, 0).dot(Vector(4, -3, 0)) == 0);
