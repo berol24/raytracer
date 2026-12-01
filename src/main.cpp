@@ -5,6 +5,7 @@
 #include "colour/colour.h"
 #include "geometry/plane.h"
 #include "geometry/sphere.h"
+#include "geometry/triangle.h"
 #include "image/image.h"
 #include "material/material.h"
 #include "math/vector.h"
@@ -18,6 +19,8 @@ int main() {
     Scene scene(Vector(-1, 1, -1));
     scene.add(std::make_unique<Sphere>(Vector(0, 0, 9), 5, Material(Colour(1, 0, 0))));
     scene.add(std::make_unique<Plane>(Vector(0, -5, 0), Vector(0, 1, 0), Material(Colour(0.8, 0.8, 0.8))));
+    scene.add(std::make_unique<Triangle>(
+        Vector(6, -1, 9), Vector(6, 2, 9), Vector(8, -1, 9), Material(Colour(0, 1, 0))));
 
     Image image = camera.render(scene, 400, 300);
 
