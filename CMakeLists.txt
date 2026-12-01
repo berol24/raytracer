@@ -53,6 +53,14 @@ else()
   target_compile_options(stb_image_write PRIVATE -w)
 endif()
 
+add_library(stb_image STATIC src/output/stb_image.cpp)
+target_include_directories(stb_image PUBLIC ${stb_SOURCE_DIR})
+if(MSVC)
+  target_compile_options(stb_image PRIVATE /w)
+else()
+  target_compile_options(stb_image PRIVATE -w)
+endif()
+
 function(raytracer_warnings target)
   if(MSVC)
     target_compile_options(${target} PRIVATE /W4 /permissive-)
@@ -74,6 +82,7 @@ add_library(raytracer
   src/render/camera.cpp
   src/render/trace.cpp
   src/output/png_saver.cpp
+  src/output/jpeg_saver.cpp
 )
 target_include_directories(raytracer PUBLIC include src)
 target_link_libraries(raytracer PRIVATE lodepng stb_image_write)
@@ -88,7 +97,7 @@ if(BUILD_TESTING)
   # CONFIGURE_DEPENDS picks up a new tests/**/*.cpp on the next build.
   file(GLOB_RECURSE raytracer_test_sources CONFIGURE_DEPENDS tests/*.cpp)
   add_executable(raytracer_tests ${raytracer_test_sources})
-  target_link_libraries(raytracer_tests PRIVATE raytracer Catch2::Catch2WithMain lodepng)
+  target_link_libraries(raytracer_tests PRIVATE raytracer Catch2::Catch2WithMain lodepng stb_image)
   target_include_directories(raytracer_tests PRIVATE tests)
   raytracer_warnings(raytracer_tests)
 
