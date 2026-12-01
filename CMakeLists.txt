@@ -37,6 +37,22 @@ else()
   target_compile_options(lodepng PRIVATE -w)
 endif()
 
+# stb publishes no releases. This commit is stb_image_write 1.19.
+FetchContent_Declare(
+  stb
+  GIT_REPOSITORY https://github.com/nothings/stb.git
+  GIT_TAG 6b5799bae8a1fe3792691ef4b72ae26434c3e799
+)
+FetchContent_MakeAvailable(stb)
+
+add_library(stb_image_write STATIC src/output/stb_image_write.cpp)
+target_include_directories(stb_image_write PUBLIC ${stb_SOURCE_DIR})
+if(MSVC)
+  target_compile_options(stb_image_write PRIVATE /w)
+else()
+  target_compile_options(stb_image_write PRIVATE -w)
+endif()
+
 function(raytracer_warnings target)
   if(MSVC)
     target_compile_options(${target} PRIVATE /W4 /permissive-)
@@ -60,7 +76,7 @@ add_library(raytracer
   src/output/png_saver.cpp
 )
 target_include_directories(raytracer PUBLIC include src)
-target_link_libraries(raytracer PRIVATE lodepng)
+target_link_libraries(raytracer PRIVATE lodepng stb_image_write)
 raytracer_warnings(raytracer)
 
 add_executable(raytracer_main src/main.cpp)

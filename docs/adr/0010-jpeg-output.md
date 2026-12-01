@@ -17,7 +17,7 @@ We compared four options:
 
 We save JPEG files with `stb_image_write` version 1.19, from https://github.com/nothings/stb, pinned to commit `6b5799bae8a1fe3792691ef4b72ae26434c3e799`, because stb publishes no releases. CMake downloads it with `FetchContent`, like Catch2 and LodePNG.
 
-Only `src/output/jpeg_saver.cpp` includes `stb_image_write.h` in the program. It sits behind `ImageSaver`, next to `PngSaver`. The JPEG test may include `stb_image.h` from the same repository, so it can read the file back. The file we write is `image.jpeg`. The library's function is named `jpg`. Both names are the same format.
+`src/output/stb_image_write.cpp` compiles the library. Only `src/output/jpeg_saver.cpp` includes `stb_image_write.h` in the rest of the program. It sits behind `ImageSaver`, next to `PngSaver`. The JPEG test may include `stb_image.h` from the same repository, so it can read the file back. The file we write is `image.jpeg`. The library's function is named `jpg`. Both names are the same format.
 
 ## Status
 
