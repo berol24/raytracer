@@ -1,0 +1,34 @@
+#include "geometry/triangle.h"
+
+Triangle::Triangle(const Vector& a, const Vector& b, const Vector& c, const Material& material)
+    : _a(a),
+      _b(b),
+      _c(c),
+      _normal((b - a).cross(c - a).normalised()),
+      _material(material) {}
+
+std::optional<Hit> Triangle::hit(const Ray& ray) const {
+    Vector edge1 = _b - _a;
+    Vector edge2 = _c - _a;
+    Vector h = ray.direction().cross(edge2);
+    double det = edge1.dot(h);
+    if (det == 0.0) {
+        return std::nullopt;
+    }
+    double f = 1.0 / det;
+    Vector s = ray.origin() - _a;
+    double u = f * s.dot(h);
+    if (u < 0.0 || u > 1.0) {
+        return std::nullopt;
+    }
+    Vector q = s.cross(edge1);
+    double v = f * ray.direction().dot(q);
+    if (v < 0.0 || u + v > 1.0) {
+        return std::nullopt;
+    }
+    double t = f * edge2.dot(q);
+    if (t <= 0.0) {
+        return std::nullopt;
+    }
+    return Hit{t, ray.at(t), _normal, _material};
+}
