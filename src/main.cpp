@@ -1,28 +1,14 @@
 #include <iostream>
-#include <memory>
 #include <string>
 
-#include "colour/colour.h"
-#include "geometry/plane.h"
-#include "geometry/sphere.h"
-#include "geometry/triangle.h"
 #include "image/image.h"
-#include "material/material.h"
-#include "math/vector.h"
 #include "output/jpeg_saver.h"
-#include "render/camera.h"
-#include "scene/scene.h"
+#include "scene/scene_reader.h"
 
 int main() {
-    Camera camera(Vector(0, 0, -1), Vector(0, 0, 0), 2);
+    SceneData data = readScene("scenes/set-1/set.json");
 
-    Scene scene(Vector(-1, 1, -1));
-    scene.add(std::make_unique<Sphere>(Vector(0, 0, 9), 5, std::make_unique<Material>(Colour(1, 0, 0))));
-    scene.add(std::make_unique<Plane>(Vector(0, -5, 0), Vector(0, 1, 0), std::make_unique<Material>(Colour(0.8, 0.8, 0.8))));
-    scene.add(std::make_unique<Triangle>(
-        Vector(6, -1, 9), Vector(6, 2, 9), Vector(8, -1, 9), std::make_unique<Material>(Colour(0, 1, 0))));
-
-    Image image = camera.render(scene, 400, 300);
+    Image image = data.camera.render(data.scene, data.width, data.height);
 
     std::string path = "image.jpeg";
     JpegSaver saver;

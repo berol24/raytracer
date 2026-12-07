@@ -55,3 +55,18 @@ TEST_CASE("a scene reader builds a plain material for zero reflectivity", "[scen
 
     requireColoursEqual(trace(ray, data.scene), Colour(1, 0, 0));
 }
+
+TEST_CASE("a scene reader loads a mesh from an obj path beside the scene file", "[scene-reader]") {
+    SceneData data = readScene(fixturePath("mesh_scene/scene.json"));
+    Ray ray(Vector(0.2, 0.2, -1), Vector(0, 0, 1));
+
+    std::optional<Hit> hit = data.scene.nearestHit(ray);
+    REQUIRE(hit.has_value());
+    REQUIRE_THAT(hit->t, Catch::Matchers::WithinAbs(6, tolerance));
+    requireVectorsEqual(hit->point, Vector(0.2, 0.2, 5));
+    requireVectorsEqual(hit->normal, Vector(0, 0, 1));
+    requireColoursEqual(hit->material->colour(), Colour(0, 1, 0));
+
+    Ray miss(Vector(2, 2, -1), Vector(0, 0, 1));
+    REQUIRE_FALSE(data.scene.nearestHit(miss).has_value());
+}

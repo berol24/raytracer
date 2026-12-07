@@ -1,0 +1,20 @@
+{
+  "image": { "width": 2, "height": 1 },
+  "camera": {
+    "eye": { "x": 0, "y": 0, "z": -1 },
+    "screenCentre": { "x": 0, "y": 0, "z": 0 },
+    "screenWidth": 2
+  },
+  "reflections": 0,
+  "ambient": 0.1,
+  "background": { "r": 0, "g": 0, "b": 0 },
+  "sun": { "direction": { "x": 0, "y": 0, "z": 1 } },
+  "objects": [
+    {
+      "type": "mesh",
+      "obj": "models/one_triangle.obj",
+      "position": { "x": 0, "y": 0, "z": 5 },
+      "material": { "colour": { "r": 0, "g": 1, "b": 0 }, "reflectivity": 0 }
+    }
+  ]
+}
