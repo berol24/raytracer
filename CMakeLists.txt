@@ -21,6 +21,14 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(Catch2)
 
+FetchContent_Declare(
+  nlohmann_json
+  GIT_REPOSITORY https://github.com/nlohmann/json.git
+  GIT_TAG v3.11.3
+  GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(nlohmann_json)
+
 # LodePNG publishes no git tags. This commit is version 20261102.
 FetchContent_Declare(
   lodepng
@@ -86,7 +94,7 @@ add_library(raytracer
   src/output/jpeg_saver.cpp
 )
 target_include_directories(raytracer PUBLIC include src)
-target_link_libraries(raytracer PRIVATE lodepng stb_image_write)
+target_link_libraries(raytracer PRIVATE lodepng stb_image_write nlohmann_json::nlohmann_json)
 raytracer_warnings(raytracer)
 
 add_executable(raytracer_main src/main.cpp)
