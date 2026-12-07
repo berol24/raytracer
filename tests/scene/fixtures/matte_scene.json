@@ -1,0 +1,21 @@
+{
+  "image": { "width": 2, "height": 1 },
+  "camera": {
+    "eye": { "x": 0, "y": 0, "z": -1 },
+    "screenCentre": { "x": 0, "y": 0, "z": 0 },
+    "screenWidth": 2
+  },
+  "reflections": 4,
+  "ambient": 0.1,
+  "background": { "r": 0.45, "g": 0.62, "b": 0.85 },
+  "sun": { "direction": { "x": 0, "y": 0, "z": 1 } },
+  "objects": [
+    {
+      "type": "sphere",
+      "name": "ball",
+      "position": { "x": 0, "y": 0, "z": 9 },
+      "radius": 5,
+      "material": { "colour": { "r": 1, "g": 0, "b": 0 }, "reflectivity": 0 }
+    }
+  ]
+}
