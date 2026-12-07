@@ -1,5 +1,7 @@
 #pragma once
 
+#include <memory>
+
 #include "geometry/shape.h"
 #include "material/material.h"
 #include "math/vector.h"
@@ -10,10 +12,10 @@ private:
     Vector _b;
     Vector _c;
     Vector _normal;
-    Material _material;
+    std::unique_ptr<Material> _material;
 
 public:
-    Triangle(const Vector& a, const Vector& b, const Vector& c, const Material& material);
+    Triangle(const Vector& a, const Vector& b, const Vector& c, std::unique_ptr<Material> material);
 
     std::optional<Hit> hit(const Ray& ray) const override;
 };

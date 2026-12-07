@@ -1,11 +1,13 @@
 #include "geometry/triangle.h"
 
-Triangle::Triangle(const Vector& a, const Vector& b, const Vector& c, const Material& material)
+#include <utility>
+
+Triangle::Triangle(const Vector& a, const Vector& b, const Vector& c, std::unique_ptr<Material> material)
     : _a(a),
       _b(b),
       _c(c),
       _normal((b - a).cross(c - a).normalised()),
-      _material(material) {}
+      _material(std::move(material)) {}
 
 std::optional<Hit> Triangle::hit(const Ray& ray) const {
     Vector edge1 = _b - _a;
@@ -30,5 +32,5 @@ std::optional<Hit> Triangle::hit(const Ray& ray) const {
     if (t <= 0.0) {
         return std::nullopt;
     }
-    return Hit{t, ray.at(t), _normal, _material};
+    return Hit{t, ray.at(t), _normal, _material.get()};
 }

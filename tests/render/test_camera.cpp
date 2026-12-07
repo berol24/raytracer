@@ -52,7 +52,7 @@ TEST_CASE("the bottom left pixel has direction (-2, -1, 1)", "[camera]") {
 TEST_CASE("render shades a red plus on black", "[camera]") {
     Camera camera(Vector(0, 0, -1), Vector(0, 0, 0), 5);
     Scene scene(Vector(0, 0, -1));
-    scene.add(std::make_unique<Sphere>(Vector(0, 0, 6), 5, Material(Colour(1, 0, 0))));
+    scene.add(std::make_unique<Sphere>(Vector(0, 0, 6), 5, std::make_unique<Material>(Colour(1, 0, 0))));
     Image image = camera.render(scene, 5, 3);
 
     REQUIRE(image.width() == 5);

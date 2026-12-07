@@ -9,6 +9,7 @@ private:
 
 public:
     explicit Material(const Colour& colour);
+    virtual ~Material() = default;
 
     Colour colour() const;
 

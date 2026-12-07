@@ -1,5 +1,7 @@
 #pragma once
 
+#include <memory>
+
 #include "geometry/shape.h"
 #include "material/material.h"
 #include "math/vector.h"
@@ -8,10 +10,10 @@ class Plane : public Shape {
 private:
     Vector _point;
     Vector _normal;
-    Material _material;
+    std::unique_ptr<Material> _material;
 
 public:
-    Plane(const Vector& point, const Vector& normal, const Material& material);
+    Plane(const Vector& point, const Vector& normal, std::unique_ptr<Material> material);
 
     std::optional<Hit> hit(const Ray& ray) const override;
 };

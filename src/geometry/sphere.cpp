@@ -1,9 +1,10 @@
 #include "geometry/sphere.h"
 
 #include <cmath>
+#include <utility>
 
-Sphere::Sphere(const Vector& centre, double radius, const Material& material)
-    : _centre(centre), _radius(radius), _material(material) {}
+Sphere::Sphere(const Vector& centre, double radius, std::unique_ptr<Material> material)
+    : _centre(centre), _radius(radius), _material(std::move(material)) {}
 
 std::optional<Hit> Sphere::hit(const Ray& ray) const {
     Vector O = ray.origin();
@@ -30,5 +31,5 @@ std::optional<Hit> Sphere::hit(const Ray& ray) const {
     }
     Vector point = ray.at(t);
     Vector normal = (1.0 / _radius) * (point - _centre);
-    return Hit{t, point, normal, _material};
+    return Hit{t, point, normal, _material.get()};
 }

@@ -7,5 +7,5 @@ struct Hit {
     double t;
     Vector point;
     Vector normal;
-    Material material;
+    const Material* material;
 };
