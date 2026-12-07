@@ -73,6 +73,7 @@ add_library(raytracer
   src/math/vector.cpp
   src/colour/colour.cpp
   src/material/material.cpp
+  src/material/mirror.cpp
   src/geometry/ray.cpp
   src/geometry/sphere.cpp
   src/geometry/plane.cpp

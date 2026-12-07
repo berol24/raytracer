@@ -12,6 +12,8 @@ public:
     double r() const;
     double g() const;
     double b() const;
+
+    Colour operator+(const Colour& other) const;
 };
 
 Colour operator*(double t, const Colour& colour);

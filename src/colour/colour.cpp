@@ -6,6 +6,10 @@ double Colour::r() const { return _r; }
 double Colour::g() const { return _g; }
 double Colour::b() const { return _b; }
 
+Colour Colour::operator+(const Colour& other) const {
+    return Colour(_r + other._r, _g + other._g, _b + other._b);
+}
+
 Colour operator*(double t, const Colour& colour) {
     return Colour(t * colour.r(), t * colour.g(), t * colour.b());
 }

@@ -12,6 +12,8 @@ void Scene::setAmbient(double ambient) { _ambient = ambient; }
 
 int Scene::reflectionLimit() const { return _reflectionLimit; }
 
+void Scene::setReflectionLimit(int reflectionLimit) { _reflectionLimit = reflectionLimit; }
+
 Colour Scene::background() const { return _background; }
 
 void Scene::setBackground(const Colour& background) { _background = background; }

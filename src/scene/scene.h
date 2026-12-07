@@ -24,6 +24,7 @@ public:
     double ambient() const;
     void setAmbient(double ambient);
     int reflectionLimit() const;
+    void setReflectionLimit(int reflectionLimit);
     Colour background() const;
     void setBackground(const Colour& background);
     void add(std::unique_ptr<Shape> shape);

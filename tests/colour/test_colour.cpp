@@ -14,3 +14,7 @@ TEST_CASE("Colour gives back r, g and b", "[colour]") {
 TEST_CASE("a number times a colour scales each component", "[colour]") {
     requireColoursEqual(0.5 * Colour(1, 0.5, 0), Colour(0.5, 0.25, 0));
 }
+
+TEST_CASE("adding two colours adds each component", "[colour]") {
+    requireColoursEqual(Colour(1, 0, 0) + Colour(0, 0, 1), Colour(1, 0, 1));
+}
