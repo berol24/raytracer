@@ -6,6 +6,12 @@ Scene::Scene(const Vector& toLight) : _toLight(toLight.normalised()) {}
 
 Vector Scene::toLight() const { return _toLight; }
 
+double Scene::ambient() const { return _ambient; }
+
+void Scene::setAmbient(double ambient) { _ambient = ambient; }
+
+int Scene::reflectionLimit() const { return _reflectionLimit; }
+
 void Scene::add(std::unique_ptr<Shape> shape) {
     _shapes.push_back(std::move(shape));
 }
