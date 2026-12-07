@@ -12,6 +12,10 @@ void Scene::setAmbient(double ambient) { _ambient = ambient; }
 
 int Scene::reflectionLimit() const { return _reflectionLimit; }
 
+Colour Scene::background() const { return _background; }
+
+void Scene::setBackground(const Colour& background) { _background = background; }
+
 void Scene::add(std::unique_ptr<Shape> shape) {
     _shapes.push_back(std::move(shape));
 }

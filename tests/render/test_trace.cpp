@@ -68,3 +68,12 @@ TEST_CASE("a point facing away from the sun keeps only the ambient colour", "[tr
 
     requireColoursEqual(trace(ray, scene), Colour(0.1, 0, 0));
 }
+
+TEST_CASE("trace returns the background on a miss", "[trace]") {
+    Ray ray(Vector(0, 0, -1), Vector(0, 0, 1));
+    Scene scene(Vector(0, 0, -1));
+    scene.setBackground(Colour(0.45, 0.62, 0.85));
+    scene.add(std::make_unique<Sphere>(Vector(6, 0, 9), 5, std::make_unique<Material>(Colour(1, 0, 0))));
+
+    requireColoursEqual(trace(ray, scene), Colour(0.45, 0.62, 0.85));
+}
