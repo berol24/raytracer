@@ -3,7 +3,7 @@
 Colour trace(const Ray& ray, const Scene& scene) {
     std::optional<Hit> hit = scene.nearestHit(ray);
     if (!hit) {
-        return Colour(0, 0, 0);
+        return scene.background();
     }
     return hit->material->seenFrom(ray, *hit, scene, scene.reflectionLimit());
 }

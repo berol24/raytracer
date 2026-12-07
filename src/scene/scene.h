@@ -4,6 +4,7 @@
 #include <optional>
 #include <vector>
 
+#include "colour/colour.h"
 #include "geometry/ray.h"
 #include "geometry/shape.h"
 #include "math/vector.h"
@@ -13,6 +14,7 @@ private:
     Vector _toLight;
     double _ambient = 0.0;
     int _reflectionLimit = 0;
+    Colour _background = Colour(0, 0, 0);
     std::vector<std::unique_ptr<Shape>> _shapes;
 
 public:
@@ -22,6 +24,8 @@ public:
     double ambient() const;
     void setAmbient(double ambient);
     int reflectionLimit() const;
+    Colour background() const;
+    void setBackground(const Colour& background);
     void add(std::unique_ptr<Shape> shape);
     std::optional<Hit> nearestHit(const Ray& ray) const;
 };
