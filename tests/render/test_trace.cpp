@@ -1,6 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <memory>
 
+#include "geometry/plane.h"
 #include "geometry/ray.h"
 #include "geometry/sphere.h"
 #include "material/material.h"
@@ -38,4 +39,32 @@ TEST_CASE("trace returns black on a miss", "[trace]") {
     scene.add(std::make_unique<Sphere>(Vector(6, 0, 9), 5, std::make_unique<Material>(Colour(1, 0, 0))));
 
     requireColoursEqual(trace(ray, scene), Colour(0, 0, 0));
+}
+
+TEST_CASE("a lit point with nothing in the way gets no ambient added", "[trace]") {
+    Ray ray(Vector(0, 0, -1), Vector(0, 0, 1));
+    Scene scene(Vector(0, 0, -1));
+    scene.setAmbient(0.1);
+    scene.add(std::make_unique<Sphere>(Vector(0, 0, 9), 5, std::make_unique<Material>(Colour(1, 0, 0))));
+
+    requireColoursEqual(trace(ray, scene), Colour(1, 0, 0));
+}
+
+TEST_CASE("a point with a sphere between it and the sun keeps only the ambient colour", "[trace]") {
+    Ray ray(Vector(0, 0, -1), Vector(0, 0, 1));
+    Scene scene(Vector(0, 0, -1));
+    scene.setAmbient(0.1);
+    scene.add(std::make_unique<Sphere>(Vector(0, 0, 9), 5, std::make_unique<Material>(Colour(1, 0, 0))));
+    scene.add(std::make_unique<Sphere>(Vector(0, 0, 0), 1, std::make_unique<Material>(Colour(1, 0, 0))));
+
+    requireColoursEqual(trace(ray, scene), Colour(0.1, 0, 0));
+}
+
+TEST_CASE("a point facing away from the sun keeps only the ambient colour", "[trace]") {
+    Ray ray(Vector(0, 1, -1), Vector(0, -1, 0));
+    Scene scene(Vector(0, -1, 0));
+    scene.setAmbient(0.1);
+    scene.add(std::make_unique<Plane>(Vector(0, 0, 0), Vector(0, 1, 0), std::make_unique<Material>(Colour(1, 0, 0))));
+
+    requireColoursEqual(trace(ray, scene), Colour(0.1, 0, 0));
 }
