@@ -42,6 +42,9 @@ void configure(int fd) {
     timeval timeout{};
     timeout.tv_sec = 30;
     setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &timeout, sizeof timeout);
+#ifdef SO_NOSIGPIPE
+    setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &yes, sizeof yes);
+#endif
 }
 
 } // namespace
@@ -90,7 +93,11 @@ bool Connection::sendMessage(const std::string& json) {
 
 bool Connection::sendBytes(const char* data, std::size_t size) {
     while (size > 0) {
-        ssize_t sent = ::send(_fd, data, size, 0);
+        int flags = 0;
+#ifdef MSG_NOSIGNAL
+        flags = MSG_NOSIGNAL;
+#endif
+        ssize_t sent = ::send(_fd, data, size, flags);
         if (sent < 0 && errno == EINTR) {
             continue;
         }
