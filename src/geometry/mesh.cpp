@@ -29,6 +29,9 @@ std::optional<Hit> hitTriangle(const ObjTriangle& triangle, const Ray& ray, cons
         return std::nullopt;
     }
     Vector normal = edge1.cross(edge2).normalised();
+    if (normal.dot(ray.direction()) > 0.0) {
+        normal = (-1.0) * normal;
+    }
     return Hit{t, ray.at(t), normal, material};
 }
 

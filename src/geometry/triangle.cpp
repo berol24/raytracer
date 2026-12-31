@@ -32,5 +32,9 @@ std::optional<Hit> Triangle::hit(const Ray& ray) const {
     if (t <= 0.0) {
         return std::nullopt;
     }
-    return Hit{t, ray.at(t), _normal, _material.get()};
+    Vector normal = _normal;
+    if (normal.dot(ray.direction()) > 0.0) {
+        normal = (-1.0) * normal;
+    }
+    return Hit{t, ray.at(t), normal, _material.get()};
 }
