@@ -13,6 +13,15 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 include(CTest)
 include(FetchContent)
 
+# The dev container image keeps these sources so make build can run offline.
+set(raytracer_deps /opt/raytracer-deps)
+if(EXISTS "${raytracer_deps}/catch2")
+  set(FETCHCONTENT_SOURCE_DIR_CATCH2 "${raytracer_deps}/catch2")
+  set(FETCHCONTENT_SOURCE_DIR_NLOHMANN_JSON "${raytracer_deps}/nlohmann_json")
+  set(FETCHCONTENT_SOURCE_DIR_LODEPNG "${raytracer_deps}/lodepng")
+  set(FETCHCONTENT_SOURCE_DIR_STB "${raytracer_deps}/stb")
+endif()
+
 FetchContent_Declare(
   Catch2
   GIT_REPOSITORY https://github.com/catchorg/Catch2.git
