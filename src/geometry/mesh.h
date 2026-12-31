@@ -11,6 +11,8 @@
 class Mesh : public Shape {
 private:
     std::vector<ObjTriangle> _triangles;
+    Vector _low;
+    Vector _high;
     std::unique_ptr<Material> _material;
 
 public:

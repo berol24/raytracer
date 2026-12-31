@@ -35,6 +35,15 @@ TEST_CASE("a ray outside the mesh misses", "[mesh]") {
     REQUIRE_FALSE(mesh.hit(ray).has_value());
 }
 
+TEST_CASE("a ray that misses the mesh box misses the mesh", "[mesh]") {
+    std::vector<ObjTriangle> triangles{
+        ObjTriangle{Vector(0, 0, 0), Vector(1, 0, 0), Vector(0, 1, 0)}};
+    Mesh mesh(Vector(0, 0, 5), triangles, std::make_unique<Material>(Colour(0, 1, 0)));
+    Ray ray(Vector(5, 5, -1), Vector(0, 0, 1));
+
+    REQUIRE_FALSE(mesh.hit(ray).has_value());
+}
+
 TEST_CASE("a mesh turns its normal towards the ray", "[mesh]") {
     std::vector<ObjTriangle> triangles{
         ObjTriangle{Vector(0, 0, 0), Vector(1, 0, 0), Vector(0, 1, 0)}};
