@@ -28,5 +28,5 @@ public:
     Colour background() const;
     void setBackground(const Colour& background);
     void add(std::unique_ptr<Shape> shape);
-    std::optional<Hit> nearestHit(const Ray& ray) const;
+    std::optional<Hit> nearestHit(const Ray& ray, double minT = 0.0) const;
 };

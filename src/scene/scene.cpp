@@ -22,11 +22,11 @@ void Scene::add(std::unique_ptr<Shape> shape) {
     _shapes.push_back(std::move(shape));
 }
 
-std::optional<Hit> Scene::nearestHit(const Ray& ray) const {
+std::optional<Hit> Scene::nearestHit(const Ray& ray, double minT) const {
     std::optional<Hit> nearest;
     for (const std::unique_ptr<Shape>& shape : _shapes) {
         std::optional<Hit> hit = shape->hit(ray);
-        if (hit && (!nearest || hit->t < nearest->t)) {
+        if (hit && hit->t > minT && (!nearest || hit->t < nearest->t)) {
             nearest = hit;
         }
     }
