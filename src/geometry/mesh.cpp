@@ -6,7 +6,8 @@
 
 namespace {
 
-std::optional<Hit> hitTriangle(const ObjTriangle& triangle, const Ray& ray, const Material* material) {
+std::optional<Hit> hitTriangle(
+    const ObjTriangle& triangle, const Ray& ray, const Material* material, double minT) {
     Vector edge1 = triangle.b - triangle.a;
     Vector edge2 = triangle.c - triangle.a;
     Vector h = ray.direction().cross(edge2);
@@ -17,16 +18,16 @@ std::optional<Hit> hitTriangle(const ObjTriangle& triangle, const Ray& ray, cons
     double f = 1.0 / det;
     Vector s = ray.origin() - triangle.a;
     double u = f * s.dot(h);
-    if (u < 0.0 || u > 1.0) {
+    if (u < -1e-12 || u > 1.0 + 1e-12) {
         return std::nullopt;
     }
     Vector q = s.cross(edge1);
     double v = f * ray.direction().dot(q);
-    if (v < 0.0 || u + v > 1.0) {
+    if (v < -1e-12 || u + v > 1.0 + 1e-12) {
         return std::nullopt;
     }
     double t = f * edge2.dot(q);
-    if (t <= 0.0) {
+    if (t <= minT) {
         return std::nullopt;
     }
     Vector normal = edge1.cross(edge2).normalised();
@@ -105,13 +106,13 @@ Mesh::Mesh(
     }
 }
 
-std::optional<Hit> Mesh::hit(const Ray& ray) const {
+std::optional<Hit> Mesh::hit(const Ray& ray, double minT) const {
     if (_triangles.empty() || !hitsBox(ray, _low, _high)) {
         return std::nullopt;
     }
     std::optional<Hit> nearest;
     for (const ObjTriangle& triangle : _triangles) {
-        std::optional<Hit> hit = hitTriangle(triangle, ray, _material.get());
+        std::optional<Hit> hit = hitTriangle(triangle, ray, _material.get(), minT);
         if (hit.has_value() && (!nearest.has_value() || hit->t < nearest->t)) {
             nearest = hit;
         }

@@ -3,6 +3,7 @@
 #include <memory>
 #include <optional>
 
+#include "geometry/mesh.h"
 #include "geometry/plane.h"
 #include "geometry/ray.h"
 #include "geometry/sphere.h"
@@ -48,4 +49,34 @@ TEST_CASE("a scene normalises toLight", "[scene]") {
     Scene scene(Vector(0, 3, -4));
 
     requireVectorsEqual(scene.toLight(), Vector(0, 0.6, -0.8));
+}
+
+TEST_CASE("a ray from a triangle still hits the next triangle past 1e-4", "[scene]") {
+    Scene scene(Vector(0, 0, -1));
+    scene.add(std::make_unique<Mesh>(
+        Vector(0, 0, 0),
+        std::vector<ObjTriangle>{
+            ObjTriangle{Vector(0, 0, 0), Vector(1, 0, 0), Vector(0, 1, 0)},
+            ObjTriangle{Vector(0, 0, 1), Vector(1, 0, 1), Vector(0, 1, 1)}},
+        std::make_unique<Material>(Colour(0, 1, 0))));
+    // 5e-5 in front of the first triangle: that hit is below 1e-4, the next one is not.
+    Ray ray(Vector(0.2, 0.2, -5e-5), Vector(0, 0, 1));
+
+    std::optional<Hit> hit = scene.nearestHit(ray, 1e-4);
+    REQUIRE(hit.has_value());
+    REQUIRE_THAT(hit->t, WithinAbs(1.00005, tolerance));
+    requireVectorsEqual(hit->point, Vector(0.2, 0.2, 1));
+}
+
+TEST_CASE("a ray from a sphere still hits the far side past 1e-4", "[scene]") {
+    Scene scene(Vector(0, 0, -1));
+    scene.add(std::make_unique<Sphere>(
+        Vector(0, 0, 0), 1, std::make_unique<Material>(Colour(1, 0, 0))));
+    // 5e-5 in front of the near side: that hit is below 1e-4, the far side is not.
+    Ray ray(Vector(0, 0, -1.00005), Vector(0, 0, 1));
+
+    std::optional<Hit> hit = scene.nearestHit(ray, 1e-4);
+    REQUIRE(hit.has_value());
+    REQUIRE_THAT(hit->t, WithinAbs(2.00005, tolerance));
+    requireVectorsEqual(hit->point, Vector(0, 0, 1));
 }

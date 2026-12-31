@@ -1,6 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <memory>
 
+#include "geometry/mesh.h"
 #include "geometry/plane.h"
 #include "geometry/ray.h"
 #include "geometry/sphere.h"
@@ -78,6 +79,21 @@ TEST_CASE("a blocker between a point and the sun leaves only the ambient colour"
         Vector(0, 0, 0), Vector(0, 1, 0), std::make_unique<Material>(Colour(1, 0, 0))));
     scene.add(std::make_unique<Sphere>(
         Vector(0, 1, 1), 0.3, std::make_unique<Material>(Colour(0, 1, 0))));
+
+    requireColoursEqual(trace(ray, scene), Colour(0.1, 0, 0));
+}
+
+TEST_CASE("a mesh triangle between a point and the sun leaves only the ambient colour", "[trace]") {
+    Ray ray(Vector(0.2, 0.2, 2), Vector(0, 0, -1));
+    Scene scene(Vector(1, 0, 1));
+    scene.setAmbient(0.1);
+    scene.add(std::make_unique<Mesh>(
+        Vector(0, 0, 0),
+        std::vector<ObjTriangle>{
+            ObjTriangle{Vector(0, 0, 0), Vector(1, 0, 0), Vector(0, 1, 0)},
+            ObjTriangle{Vector(1.2, -1, -1), Vector(1.2, 2, -1), Vector(1.2, 2, 2)},
+            ObjTriangle{Vector(1.2, -1, -1), Vector(1.2, 2, 2), Vector(1.2, -1, 2)}},
+        std::make_unique<Material>(Colour(1, 0, 0))));
 
     requireColoursEqual(trace(ray, scene), Colour(0.1, 0, 0));
 }

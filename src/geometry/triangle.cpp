@@ -9,7 +9,7 @@ Triangle::Triangle(const Vector& a, const Vector& b, const Vector& c, std::uniqu
       _normal((b - a).cross(c - a).normalised()),
       _material(std::move(material)) {}
 
-std::optional<Hit> Triangle::hit(const Ray& ray) const {
+std::optional<Hit> Triangle::hit(const Ray& ray, double minT) const {
     Vector edge1 = _b - _a;
     Vector edge2 = _c - _a;
     Vector h = ray.direction().cross(edge2);
@@ -20,16 +20,16 @@ std::optional<Hit> Triangle::hit(const Ray& ray) const {
     double f = 1.0 / det;
     Vector s = ray.origin() - _a;
     double u = f * s.dot(h);
-    if (u < 0.0 || u > 1.0) {
+    if (u < -1e-12 || u > 1.0 + 1e-12) {
         return std::nullopt;
     }
     Vector q = s.cross(edge1);
     double v = f * ray.direction().dot(q);
-    if (v < 0.0 || u + v > 1.0) {
+    if (v < -1e-12 || u + v > 1.0 + 1e-12) {
         return std::nullopt;
     }
     double t = f * edge2.dot(q);
-    if (t <= 0.0) {
+    if (t <= minT) {
         return std::nullopt;
     }
     Vector normal = _normal;
