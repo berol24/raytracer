@@ -67,7 +67,7 @@ TEST_CASE("a scene reader loads a mesh from an obj path beside the scene file", 
     REQUIRE(hit.has_value());
     REQUIRE_THAT(hit->t, Catch::Matchers::WithinAbs(6, tolerance));
     requireVectorsEqual(hit->point, Vector(0.2, 0.2, 5));
-    requireVectorsEqual(hit->normal, Vector(0, 0, 1));
+    requireVectorsEqual(hit->normal, Vector(0, 0, -1));
     requireColoursEqual(hit->material->colour(), Colour(0, 1, 0));
 
     Ray miss(Vector(2, 2, -1), Vector(0, 0, 1));
