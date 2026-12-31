@@ -125,7 +125,8 @@ std::string sceneJson(const SceneMessage& scene) {
     for (const SceneFile& file : scene.files) {
         files.push_back({{"path", file.path}, {"bytes", encodeBase64(file.bytes)}});
     }
-    return json{{"type", "scene"}, {"scene", encodeBase64(scene.scene)}, {"files", files}}.dump();
+    json document = json::parse(scene.scene);
+    return json{{"type", "scene"}, {"scene", document}, {"files", files}}.dump();
 }
 
 bool messageType(const std::string& text, std::string& type) {
@@ -222,11 +223,17 @@ bool parseTaskError(const std::string& text, std::string& id, std::string& reaso
 bool parseScene(const std::string& text, SceneMessage& scene) {
     json value = parseObject(text);
     if (value.is_null() || value["type"] != "scene" || !value.contains("scene") ||
-        !value["scene"].is_string() || !value.contains("files") || !value["files"].is_array()) {
+        !value.contains("files") || !value["files"].is_array()) {
         return false;
     }
-    std::vector<unsigned char> sceneBytes = decodeBase64(value["scene"].get<std::string>());
-    scene.scene.assign(sceneBytes.begin(), sceneBytes.end());
+    if (value["scene"].is_object()) {
+        scene.scene = value["scene"].dump();
+    } else if (value["scene"].is_string()) {
+        std::vector<unsigned char> sceneBytes = decodeBase64(value["scene"].get<std::string>());
+        scene.scene.assign(sceneBytes.begin(), sceneBytes.end());
+    } else {
+        return false;
+    }
     scene.files.clear();
     for (const json& file : value["files"]) {
         if (!file.is_object() || !file.contains("path") || !file["path"].is_string() ||
