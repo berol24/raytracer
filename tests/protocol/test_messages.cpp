@@ -67,3 +67,41 @@ TEST_CASE("base64 round-trips the bytes of a tile", "[messages]") {
     std::vector<unsigned char> bytes{0, 1, 2, 255, 128};
     REQUIRE(decodeBase64(encodeBase64(bytes)) == bytes);
 }
+
+TEST_CASE("a scene message carries the scene as a JSON object", "[messages]") {
+    SceneMessage message;
+    message.scene = "{\"image\":{\"width\":128,\"height\":64}}";
+    message.files.push_back(SceneFile{"models/cube.obj", "v 0 0 0\n"});
+
+    std::string json = sceneJson(message);
+
+    REQUIRE(json.find("\"scene\":{") != std::string::npos);
+    REQUIRE(json.find("\"scene\":\"") == std::string::npos);
+    REQUIRE(json.find("\"width\":128") != std::string::npos);
+    REQUIRE(json.find("\"path\":\"models/cube.obj\"") != std::string::npos);
+}
+
+TEST_CASE("parseScene reads a scene object and its files", "[messages]") {
+    std::string json =
+        "{\"type\":\"scene\",\"scene\":{\"image\":{\"width\":2,\"height\":1}},"
+        "\"files\":[{\"path\":\"models/cube.obj\",\"bytes\":\"" +
+        encodeBase64(std::string("v 0 0 0\n")) + "\"}]}";
+
+    SceneMessage parsed;
+    REQUIRE(parseScene(json, parsed));
+    REQUIRE(parsed.scene.find("\"width\":2") != std::string::npos);
+    REQUIRE(parsed.files.size() == 1);
+    REQUIRE(parsed.files[0].path == "models/cube.obj");
+    REQUIRE(parsed.files[0].bytes == "v 0 0 0\n");
+}
+
+TEST_CASE("parseScene still reads a scene sent as base64", "[messages]") {
+    std::string sceneText = "{\"image\":{\"width\":2,\"height\":1}}";
+    std::string json = "{\"type\":\"scene\",\"scene\":\"" + encodeBase64(sceneText) +
+                       "\",\"files\":[]}";
+
+    SceneMessage parsed;
+    REQUIRE(parseScene(json, parsed));
+    REQUIRE(parsed.scene == sceneText);
+    REQUIRE(parsed.files.empty());
+}
