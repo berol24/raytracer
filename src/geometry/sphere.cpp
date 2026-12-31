@@ -6,7 +6,7 @@
 Sphere::Sphere(const Vector& centre, double radius, std::unique_ptr<Material> material)
     : _centre(centre), _radius(radius), _material(std::move(material)) {}
 
-std::optional<Hit> Sphere::hit(const Ray& ray) const {
+std::optional<Hit> Sphere::hit(const Ray& ray, double minT) const {
     Vector O = ray.origin();
     Vector D = ray.direction();
     Vector C = _centre;
@@ -22,9 +22,9 @@ std::optional<Hit> Sphere::hit(const Ray& ray) const {
     double t1 = (-b - root) / (2.0 * a);
     double t2 = (-b + root) / (2.0 * a);
     double t;
-    if (t1 > 0.0) {
+    if (t1 > minT) {
         t = t1;
-    } else if (t2 > 0.0) {
+    } else if (t2 > minT) {
         t = t2;
     } else {
         return std::nullopt;

@@ -15,5 +15,5 @@ private:
 public:
     Plane(const Vector& point, const Vector& normal, std::unique_ptr<Material> material);
 
-    std::optional<Hit> hit(const Ray& ray) const override;
+    std::optional<Hit> hit(const Ray& ray, double minT = 0.0) const override;
 };

@@ -17,5 +17,5 @@ private:
 public:
     Triangle(const Vector& a, const Vector& b, const Vector& c, std::unique_ptr<Material> material);
 
-    std::optional<Hit> hit(const Ray& ray) const override;
+    std::optional<Hit> hit(const Ray& ray, double minT = 0.0) const override;
 };
