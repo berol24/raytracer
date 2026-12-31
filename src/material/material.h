@@ -20,6 +20,7 @@ public:
     // normal and toLight must be unit vectors.
     Colour shade(const Vector& normal, const Vector& toLight) const;
 
-    // Lambert's law where the sun reaches the point, ambient times colour where it does not.
+    // Where the sun reaches the point: colour times (ambient + n·l).
+    // In shadow, or facing away from the sun: colour times ambient.
     virtual Colour seenFrom(const Ray& ray, const Hit& hit, const Scene& scene, int reflectionsLeft) const;
 };

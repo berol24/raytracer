@@ -22,7 +22,7 @@ Colour Material::seenFrom(const Ray& ray, const Hit& hit, const Scene& scene, in
     double brightness = std::max(0.0, hit.normal.dot(toLight));
     Ray shadowRay(hit.point + 1e-4 * hit.normal, toLight);
     if (brightness > 0.0 && !scene.nearestHit(shadowRay)) {
-        return shade(hit.normal, toLight);
+        return (scene.ambient() + brightness) * _colour;
     }
     return scene.ambient() * _colour;
 }

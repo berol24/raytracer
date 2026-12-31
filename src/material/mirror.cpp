@@ -27,5 +27,5 @@ Colour Mirror::seenFrom(const Ray& ray, const Hit& hit, const Scene& scene, int 
         ? reflectedHit->material->seenFrom(reflectedRay, *reflectedHit, scene, reflectionsLeft - 1)
         : scene.background();
 
-    return (1.0 - _reflectivity) * local + _reflectivity * reflected;
+    return local + _reflectivity * reflected;
 }

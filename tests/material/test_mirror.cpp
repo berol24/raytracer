@@ -1,6 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <memory>
 
+#include "geometry/plane.h"
 #include "geometry/ray.h"
 #include "geometry/sphere.h"
 #include "material/material.h"
@@ -18,7 +19,8 @@ TEST_CASE("a mirror mixes its local colour with the reflected colour", "[mirror]
     scene.add(std::make_unique<Sphere>(
         Vector(0, 0, 9), 5, std::make_unique<Mirror>(Colour(1, 0, 0), 0.5)));
 
-    requireColoursEqual(trace(ray, scene), Colour(0.5, 0, 0.5));
+    // Local (1, 0, 0) plus half the sky (0, 0, 1). The surface colour is not scaled down.
+    requireColoursEqual(trace(ray, scene), Colour(1, 0, 0.5));
 }
 
 TEST_CASE("a mirror with 0 reflections left returns only its local colour", "[mirror]") {
@@ -43,4 +45,25 @@ TEST_CASE("a plain material ignores the reflection limit and does not bounce", "
         Vector(0, 0, 9), 5, std::make_unique<Material>(Colour(1, 0, 0))));
 
     requireColoursEqual(trace(ray, scene), Colour(1, 0, 0));
+}
+
+TEST_CASE("a polished floor adds its shaded colour to the reflected sky", "[mirror]") {
+    Ray ray(Vector(0, 1, 0), Vector(0, -1, 0));
+    Vector sunTravel(1, -1.5, 0.8);
+    Scene scene(-1.0 * sunTravel);
+    scene.setAmbient(0.1);
+    scene.setBackground(Colour(0.45, 0.62, 0.85));
+    scene.setReflectionLimit(1);
+    scene.add(std::make_unique<Plane>(
+        Vector(0, -1, 0),
+        Vector(0, 1, 0),
+        std::make_unique<Mirror>(Colour(0.5, 0.5, 0.5), 0.3)));
+
+    Vector toLight = (-1.0 * sunTravel).normalised();
+    double lit = Vector(0, 1, 0).dot(toLight);
+    Colour surface(0.5, 0.5, 0.5);
+    Colour sky(0.45, 0.62, 0.85);
+    Colour expected = (0.1 + lit) * surface + 0.3 * sky;
+
+    requireColoursEqual(trace(ray, scene), expected);
 }

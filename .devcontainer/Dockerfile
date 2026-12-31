@@ -8,3 +8,6 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends make ninja-build \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
+
+# The client runs make build as an ordinary user, not root.
+USER vscode

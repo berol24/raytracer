@@ -8,25 +8,28 @@
 
 namespace {
 
-int vertexIndex(const std::string& token) {
+int vertexIndex(const std::string& token, int vertexCount) {
     std::size_t slash = token.find('/');
-    return std::stoi(token.substr(0, slash));
+    int index = std::stoi(token.substr(0, slash));
+    if (index < 0) {
+        index = vertexCount + index + 1;
+    }
+    return index;
 }
 
 Vector corner(const std::vector<Vector>& corners, int index) {
+    if (index < 1 || index > static_cast<int>(corners.size())) {
+        throw std::runtime_error("OBJ face index names no vertex");
+    }
     return corners[static_cast<std::size_t>(index - 1)];
 }
 
-}
+} // namespace
 
-std::vector<ObjTriangle> readObj(const std::string& path) {
-    std::ifstream input(path);
-    if (!input) {
-        throw std::runtime_error("Unable to open obj file: " + path);
-    }
-
+std::vector<ObjTriangle> readObjText(const std::string& text) {
     std::vector<Vector> corners;
     std::vector<ObjTriangle> triangles;
+    std::istringstream input(text);
     std::string line;
     while (std::getline(input, line)) {
         if (!line.empty() && line.back() == '\r') {
@@ -45,24 +48,28 @@ std::vector<ObjTriangle> readObj(const std::string& path) {
             std::vector<int> indices;
             std::string token;
             while (stream >> token) {
-                indices.push_back(vertexIndex(token));
+                indices.push_back(vertexIndex(token, static_cast<int>(corners.size())));
             }
-            if (indices.size() == 3) {
+            if (indices.size() < 3) {
+                throw std::runtime_error("OBJ face has fewer than 3 vertices");
+            }
+            for (std::size_t i = 1; i + 1 < indices.size(); i++) {
                 triangles.push_back(ObjTriangle{
                     corner(corners, indices[0]),
-                    corner(corners, indices[1]),
-                    corner(corners, indices[2])});
-            } else if (indices.size() == 4) {
-                triangles.push_back(ObjTriangle{
-                    corner(corners, indices[0]),
-                    corner(corners, indices[1]),
-                    corner(corners, indices[2])});
-                triangles.push_back(ObjTriangle{
-                    corner(corners, indices[0]),
-                    corner(corners, indices[2]),
-                    corner(corners, indices[3])});
+                    corner(corners, indices[i]),
+                    corner(corners, indices[i + 1])});
             }
         }
     }
     return triangles;
+}
+
+std::vector<ObjTriangle> readObj(const std::string& path) {
+    std::ifstream input(path);
+    if (!input) {
+        throw std::runtime_error("Unable to open obj file: " + path);
+    }
+    std::ostringstream text;
+    text << input.rdbuf();
+    return readObjText(text.str());
 }

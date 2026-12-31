@@ -12,3 +12,4 @@ struct ObjTriangle {
 };
 
 std::vector<ObjTriangle> readObj(const std::string& path);
+std::vector<ObjTriangle> readObjText(const std::string& text);

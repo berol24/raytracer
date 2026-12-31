@@ -46,14 +46,17 @@ TEST_CASE("a scene reader builds reflective materials", "[scene-reader]") {
     SceneData data = readScene(fixturePath("reflective_scene.json"));
     Ray ray(Vector(0, 0, -1), Vector(0, 0, 1));
 
-    requireColoursEqual(trace(ray, data.scene), Colour(0.67, 0.372, 0.51));
+    // (ambient + n·l) × colour + reflectivity × sky, with n·l = 1.
+    // (0.1 + 1) × (1, 0, 0) + 0.6 × (0.45, 0.62, 0.85) = (1.37, 0.372, 0.51).
+    requireColoursEqual(trace(ray, data.scene), Colour(1.37, 0.372, 0.51));
 }
 
 TEST_CASE("a scene reader builds a plain material for zero reflectivity", "[scene-reader]") {
     SceneData data = readScene(fixturePath("matte_scene.json"));
     Ray ray(Vector(0, 0, -1), Vector(0, 0, 1));
 
-    requireColoursEqual(trace(ray, data.scene), Colour(1, 0, 0));
+    // n·l is 1, so the colour is (1, 0, 0) × (0.1 + 1).
+    requireColoursEqual(trace(ray, data.scene), Colour(1.1, 0, 0));
 }
 
 TEST_CASE("a scene reader loads a mesh from an obj path beside the scene file", "[scene-reader]") {

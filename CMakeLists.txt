@@ -93,12 +93,31 @@ add_library(raytracer
   src/image/image.cpp
   src/render/camera.cpp
   src/render/trace.cpp
+  src/render/tile.cpp
   src/output/png_saver.cpp
   src/output/jpeg_saver.cpp
 )
 target_include_directories(raytracer PUBLIC include src)
 target_link_libraries(raytracer PRIVATE lodepng stb_image_write nlohmann_json::nlohmann_json)
 raytracer_warnings(raytracer)
+
+# The farm uses POSIX sockets, like the example. On Windows, use the dev container.
+if(NOT WIN32)
+  target_sources(raytracer PRIVATE
+    src/farm/picture.cpp
+    src/farm/tiles.cpp
+    src/farm/task_queue.cpp
+    src/farm/sha256.cpp
+    src/farm/farm_main.cpp
+    src/protocol/messages.cpp
+    src/net/connection.cpp
+    src/console/console.cpp
+    src/controller/controller.cpp
+    src/worker/worker.cpp
+  )
+  find_package(Threads REQUIRED)
+  target_link_libraries(raytracer PUBLIC Threads::Threads)
+endif()
 
 add_executable(raytracer_main src/main.cpp)
 set_target_properties(raytracer_main PROPERTIES OUTPUT_NAME raytracer)
@@ -108,6 +127,9 @@ raytracer_warnings(raytracer_main)
 if(BUILD_TESTING)
   # CONFIGURE_DEPENDS picks up a new tests/**/*.cpp on the next build.
   file(GLOB_RECURSE raytracer_test_sources CONFIGURE_DEPENDS tests/*.cpp)
+  if(WIN32)
+    list(FILTER raytracer_test_sources EXCLUDE REGEX "[/\\\\](farm|protocol)[/\\\\]")
+  endif()
   add_executable(raytracer_tests ${raytracer_test_sources})
   target_link_libraries(raytracer_tests PRIVATE raytracer Catch2::Catch2WithMain lodepng stb_image)
   target_include_directories(raytracer_tests PRIVATE tests)
